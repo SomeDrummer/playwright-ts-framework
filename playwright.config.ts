@@ -1,15 +1,31 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const isCI = !!process.env.CI;
+
 export default defineConfig({
-  testDir: './tests',
   fullyParallel: true,
+  forbidOnly: isCI,
   retries: 0,
-  reporter: 'html',
+  reporter: isCI ? [['list'], ['html', { open: 'never' }]] : 'html',
   use: {
-    baseURL: 'https://www.saucedemo.com',
     testIdAttribute: 'data-test',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    {
+      name: 'e2e',
+      testDir: './tests/e2e',
+      use: { ...devices['Desktop Chrome'], baseURL: 'https://www.saucedemo.com' },
+    },
+    {
+      name: 'api',
+      testDir: './tests/api',
+      use: { baseURL: 'https://jsonplaceholder.typicode.com' },
+    },
+    {
+      name: 'unit',
+      testDir: './tests/unit',
+    },
+  ],
 });
