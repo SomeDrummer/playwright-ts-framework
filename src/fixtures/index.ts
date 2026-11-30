@@ -1,7 +1,8 @@
-import { test as base } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
+import { users } from '../data/users'
 
 type Pages = {
   loginPage: LoginPage;
@@ -22,7 +23,7 @@ export const test = base.extend<Pages>({
   },
   loggedInInventoryPage: async ({ page, loginPage, inventoryPage }, use) => {
     await loginPage.open();
-    await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.login(users.standard);
     await page.waitForURL(/inventory\.html/);
     await use(inventoryPage);
   },
