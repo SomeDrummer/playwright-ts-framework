@@ -7,6 +7,7 @@ type Pages = {
   loginPage: LoginPage;
   inventoryPage: InventoryPage;
   cartPage: CartPage;
+  loggedInInventoryPage: InventoryPage;
 };
 
 export const test = base.extend<Pages>({
@@ -18,6 +19,12 @@ export const test = base.extend<Pages>({
   },
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
+  },
+  loggedInInventoryPage: async ({ page, loginPage, inventoryPage }, use) => {
+    await loginPage.open();
+    await loginPage.login('standard_user', 'secret_sauce');
+    await page.waitForURL(/inventory\.html/);
+    await use(inventoryPage);
   },
 });
 
