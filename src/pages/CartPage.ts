@@ -8,4 +8,12 @@ export class CartPage extends BasePage {
     super(page);
     this.itemNames = page.getByTestId('inventory-item-name');
   }
+
+  async remove(productName: string): Promise<void> {
+  await this.page
+    .getByTestId('inventory-item')
+    .filter({ hasText: productName })
+    .getByRole('button', { name: 'Remove' })
+    .click();
+}
 }
