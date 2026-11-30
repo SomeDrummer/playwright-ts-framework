@@ -1,6 +1,6 @@
 import { test, expect } from '../../src/fixtures';
 
-test('añadir un producto al carrito actualiza el contador', async ({ loginPage, inventoryPage }) => {
+test('adding a product to the cart updates the badge', async ({ loginPage, inventoryPage }) => {
   await loginPage.open();
   await loginPage.login('standard_user', 'secret_sauce');
 
